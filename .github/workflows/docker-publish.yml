@@ -28,7 +28,7 @@ jobs:
         uses: docker/login-action@v3
         with:
           username: arpandiya
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          password: ${{ secrets.DOCKERHUB_TOKEN_WNS }}
 
       - name: Generate image tags and labels
         id: meta
