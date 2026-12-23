@@ -56,7 +56,9 @@ Public endpoints: `GET /api/public/landing`, `GET /api/public/images/:name`, `PO
 
 Test locally (needs `.env`): `docker compose up --build`, then open http://localhost:3000.
 
-Publish (replace `YOURNAME`; use your server's platform):
+GitHub Actions builds and publishes a multi-platform image (`linux/amd64`, `linux/arm64`) on every branch or tag push. It publishes branch/tag and commit-SHA tags, plus `latest` for the default branch. Before the first run, create the `arpandiya/wns-fullstack` repository on Docker Hub with your preferred visibility, then add a Docker Hub access token with write permission as the GitHub repository Actions secret `DOCKERHUB_TOKEN` (Settings → Secrets and variables → Actions). The workflow is `.github/workflows/docker-publish.yml`.
+
+For a manual publish, use your server's platform:
 
 ```bash
 docker login
