@@ -1,0 +1,14 @@
+# For testing on your own computer: docker compose up --build
+services:
+  app:
+    build: .
+    init: true
+    ports: ["3000:3000"]
+    env_file: .env
+    environment:
+      NODE_ENV: development   # allows login over plain http://localhost
+      DATA_DIR: /app/data
+      PORT: 3000
+    volumes: ["society-data:/app/data"]
+volumes:
+  society-data:
